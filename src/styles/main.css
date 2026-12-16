@@ -1272,7 +1272,8 @@ img {
 
   .navbar-inner {
     flex-wrap: wrap;
-    padding: 10px 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
     gap: 10px;
   }
 
