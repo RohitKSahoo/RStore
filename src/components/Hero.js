@@ -21,8 +21,8 @@ export function renderHero({
         <div class="hero-grid">
           <div>
             <h1 class="hero-title">
-              Direct<br />
-              <span class="hero-title-outline">APK</span> drops.
+              All apps by<br />
+              <span class="hero-title-outline">${escapeHtml(owner)}</span>
             </h1>
             <p class="hero-subtitle">
               A unified directory of ${apps.length} Android builds from
