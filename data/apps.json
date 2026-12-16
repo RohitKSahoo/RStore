@@ -1,0 +1,81 @@
+{
+  "owner": "RohitKSahoo",
+  "syncedAt": "2026-12-16T18:03:33.381Z",
+  "apps": [
+    {
+      "id": "notify",
+      "repo": "Notify",
+      "fullName": "RohitKSahoo/Notify",
+      "name": "Notify",
+      "description": "Local-first Android notification announcer built with Flutter and native Android services.",
+      "category": "utilities",
+      "tags": [
+        "dart",
+        "android"
+      ],
+      "version": "v1.0.0",
+      "apkName": "app-release.apk",
+      "apkSize": 54034234,
+      "apkUrl": "https://github.com/RohitKSahoo/Notify/releases/download/v1.0.0/app-release.apk",
+      "downloadCount": 0,
+      "releasedAt": "2026-12-16T15:22:11Z",
+      "updatedAt": "2026-12-16T16:01:57Z",
+      "releaseNotes": "Notify v1.0.0\n\nLocal-first Android notification announcer built with Flutter and native Android services.\n\nHighlights\n- Selective per-app notification announcements (App Name Only, App + Title, Full Content)\n- Smart parsing for WhatsApp, Instagram, Telegram, Slack, Discord, Gmail & Outlook (skips self-replies, reactions, sync noise, and redacted placeholders)\n- Lock-screen & Silent/DND support with adjustable muted a…",
+      "repoUrl": "https://github.com/RohitKSahoo/Notify",
+      "releaseUrl": "https://github.com/RohitKSahoo/Notify/releases/tag/v1.0.0",
+      "stars": 0,
+      "license": null,
+      "image": null
+    },
+    {
+      "id": "sosafe",
+      "repo": "SoSafe",
+      "fullName": "RohitKSahoo/SoSafe",
+      "name": "SoSafe",
+      "description": "SoSafe is a real-time, event-driven emergency safety application for Android designed to provide rapid, hands-free SOS triggering, live location sharing, and high-fidelity audio transmission to trusted guardians.",
+      "category": "media",
+      "tags": [
+        "kotlin",
+        "android"
+      ],
+      "version": "v1.3",
+      "apkName": "Sosafe_v1.3.apk",
+      "apkSize": 84086335,
+      "apkUrl": "https://github.com/RohitKSahoo/SoSafe/releases/download/v1.3/Sosafe_v1.3.apk",
+      "downloadCount": 9,
+      "releasedAt": "2026-09-19T19:06:54Z",
+      "updatedAt": "2026-12-12T11:49:16Z",
+      "releaseNotes": "",
+      "repoUrl": "https://github.com/RohitKSahoo/SoSafe",
+      "releaseUrl": "https://github.com/RohitKSahoo/SoSafe/releases/tag/v1.3",
+      "stars": 2,
+      "license": null,
+      "image": "https://raw.githubusercontent.com/RohitKSahoo/SoSafe/master/assets/SoSafe1.png"
+    },
+    {
+      "id": "sifer",
+      "repo": "Sifer",
+      "fullName": "RohitKSahoo/Sifer",
+      "name": "Sifer",
+      "description": "Sifer stops your phone from blasting those reels in the lecture hall, and saving you from detainment.",
+      "category": "utilities",
+      "tags": [
+        "kotlin",
+        "android"
+      ],
+      "version": "v4.2.1",
+      "apkName": "Sifer.apk",
+      "apkSize": 12737835,
+      "apkUrl": "https://github.com/RohitKSahoo/Sifer/releases/download/v4.2.1/Sifer.apk",
+      "downloadCount": 3,
+      "releasedAt": "2026-08-14T04:24:10Z",
+      "updatedAt": "2026-12-15T03:09:13Z",
+      "releaseNotes": "1. Notification for new Update available",
+      "repoUrl": "https://github.com/RohitKSahoo/Sifer",
+      "releaseUrl": "https://github.com/RohitKSahoo/Sifer/releases/tag/v4.2.1",
+      "stars": 0,
+      "license": null,
+      "image": "https://raw.githubusercontent.com/RohitKSahoo/Sifer/master/assets/Homepage.png"
+    }
+  ]
+}

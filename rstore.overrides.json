@@ -1,0 +1,5 @@
+{
+  "$schema": "./rstore.overrides.schema.json",
+  "_comment": "Optional per-repo overrides keyed by repository name. Auto-discovery handles everything automatically; add entries here only to customize a name, category, description, preview image, or hide a repo.",
+  "overrides": {}
+}
