@@ -243,7 +243,7 @@ img {
   margin: 0 0 18px;
   font-size: clamp(2.5rem, 4.4vw, 3.85rem);
   font-weight: 800;
-  line-height: 1.04;
+  line-height: 1.2;
   letter-spacing: -0.035em;
 }
 
