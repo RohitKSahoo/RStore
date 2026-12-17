@@ -155,6 +155,8 @@ test('BASE16_THEMES all have 16 valid hex colours and resolveActiveScheme follow
     resolveActiveScheme({ themeId: 'gruvbox-dark-hard', themeMode: 'fixed', systemDark: false }).id,
     'gruvbox-dark-hard'
   );
+  assert.equal(pickRandomTheme(null, () => 0).id, BASE16_THEMES[0].id);
+  assert.equal(pickRandomTheme(null, () => 0.99).id, BASE16_THEMES[BASE16_THEMES.length - 1].id);
   assert.equal(pickRandomTheme(true, () => 0).variant, 'dark');
   assert.equal(pickRandomTheme(false, () => 0.99).variant, 'light');
 });

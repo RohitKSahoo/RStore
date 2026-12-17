@@ -39,7 +39,6 @@ const darkQuery = typeof window !== 'undefined' && window.matchMedia
   : null;
 
 function loadThemePrefs() {
-  const systemDark = darkQuery ? darkQuery.matches : true;
   try {
     const raw = localStorage.getItem(THEME_PREFS_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
@@ -50,11 +49,11 @@ function loadThemePrefs() {
       };
     }
   } catch {
-    // Fall through to random system-matched theme.
+    // Fall through to random theme.
   }
   return {
-    themeId: pickRandomTheme(systemDark).id || DEFAULT_THEME_ID,
-    themeMode: 'system',
+    themeId: pickRandomTheme().id || DEFAULT_THEME_ID,
+    themeMode: 'random',
   };
 }
 
@@ -499,9 +498,9 @@ function handleAction(actionEl) {
       renderOverlays();
       break;
     case 'set-theme-mode':
-      state.themeMode = actionEl.dataset.mode === 'system' ? 'system' : 'fixed';
-      if (state.themeMode === 'system') {
-        state.themeId = pickRandomTheme(darkQuery ? darkQuery.matches : true).id;
+      state.themeMode = actionEl.dataset.mode === 'random' ? 'random' : 'fixed';
+      if (state.themeMode === 'random') {
+        state.themeId = pickRandomTheme().id;
       }
       persistThemePrefs();
       applyTheme();

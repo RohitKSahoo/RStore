@@ -19,14 +19,14 @@ export function renderThemesModal({ open, themeId, themeMode }) {
           <div class="themes-mode-row" role="group" aria-label="Theme mode">
             <button
               type="button"
-              class="themes-mode-btn ${themeMode === 'system' ? 'is-active' : ''}"
+              class="themes-mode-btn ${themeMode === 'random' ? 'is-active' : ''}"
               data-action="set-theme-mode"
-              data-mode="system"
+              data-mode="random"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8m-4-4v4"/>
+                <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
               </svg>
-              <span>Follow system</span>
+              <span>Random on load</span>
             </button>
             <button
               type="button"
