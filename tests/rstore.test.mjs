@@ -15,7 +15,7 @@ import {
   getNewestRelease,
 } from '../src/utils/catalog.js';
 import { formatBytes } from '../src/utils/format.js';
-import { BASE16_THEMES, resolveActiveScheme } from '../src/utils/themes.js';
+import { BASE16_THEMES, pickRandomTheme, resolveActiveScheme } from '../src/utils/themes.js';
 
 test('pickApkAsset selects the apk file and ignores non-apk assets', () => {
   const asset = pickApkAsset([
@@ -155,4 +155,6 @@ test('BASE16_THEMES all have 16 valid hex colours and resolveActiveScheme follow
     resolveActiveScheme({ themeId: 'gruvbox-dark-hard', themeMode: 'fixed', systemDark: false }).id,
     'gruvbox-dark-hard'
   );
+  assert.equal(pickRandomTheme(true, () => 0).variant, 'dark');
+  assert.equal(pickRandomTheme(false, () => 0.99).variant, 'light');
 });

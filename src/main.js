@@ -17,6 +17,7 @@ import { fetchLiveFromGitHub } from './utils/githubFallback.js';
 import {
   DEFAULT_THEME_ID,
   applyBase16Theme,
+  pickRandomTheme,
   resolveActiveScheme,
 } from './utils/themes.js';
 
@@ -33,26 +34,31 @@ function loadSavedSet() {
   }
 }
 
-function loadThemePrefs() {
-  try {
-    const raw = localStorage.getItem(THEME_PREFS_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    if (parsed && typeof parsed === 'object') {
-      return {
-        themeId: parsed.themeId || DEFAULT_THEME_ID,
-        themeMode: parsed.themeMode === 'system' ? 'system' : 'fixed',
-      };
-    }
-  } catch {
-    // Fall through to defaults.
-  }
-  return { themeId: DEFAULT_THEME_ID, themeMode: 'fixed' };
-}
-
-const initialThemePrefs = loadThemePrefs();
 const darkQuery = typeof window !== 'undefined' && window.matchMedia
   ? window.matchMedia('(prefers-color-scheme: dark)')
   : null;
+
+function loadThemePrefs() {
+  const systemDark = darkQuery ? darkQuery.matches : true;
+  try {
+    const raw = localStorage.getItem(THEME_PREFS_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && parsed.themeMode === 'fixed' && parsed.themeId) {
+      return {
+        themeId: parsed.themeId,
+        themeMode: 'fixed',
+      };
+    }
+  } catch {
+    // Fall through to random system-matched theme.
+  }
+  return {
+    themeId: pickRandomTheme(systemDark).id || DEFAULT_THEME_ID,
+    themeMode: 'system',
+  };
+}
+
+const initialThemePrefs = loadThemePrefs();
 
 const state = {
   owner: 'RohitKSahoo',
@@ -494,6 +500,9 @@ function handleAction(actionEl) {
       break;
     case 'set-theme-mode':
       state.themeMode = actionEl.dataset.mode === 'system' ? 'system' : 'fixed';
+      if (state.themeMode === 'system') {
+        state.themeId = pickRandomTheme(darkQuery ? darkQuery.matches : true).id;
+      }
       persistThemePrefs();
       applyTheme();
       renderOverlays();
@@ -502,6 +511,7 @@ function handleAction(actionEl) {
       const nextId = actionEl.dataset.themeId;
       if (!nextId) return;
       state.themeId = nextId;
+      state.themeMode = 'fixed';
       persistThemePrefs();
       applyTheme();
       renderOverlays();

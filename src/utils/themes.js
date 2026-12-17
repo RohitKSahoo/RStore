@@ -236,7 +236,14 @@ export function getThemeById(id) {
   return BASE16_THEMES.find((t) => t.id === id) || BASE16_THEMES.find((t) => t.id === DEFAULT_THEME_ID);
 }
 
-export function resolveActiveScheme({ themeId = DEFAULT_THEME_ID, themeMode = 'fixed', systemDark = true } = {}) {
+export function pickRandomTheme(systemDark = true, rng = Math.random) {
+  const targetVariant = systemDark ? 'dark' : 'light';
+  const pool = BASE16_THEMES.filter((t) => t.variant === targetVariant);
+  const idx = Math.floor(rng() * pool.length);
+  return pool[idx] || getThemeById(DEFAULT_THEME_ID);
+}
+
+export function resolveActiveScheme({ themeId = DEFAULT_THEME_ID, themeMode = 'system', systemDark = true } = {}) {
   const base = getThemeById(themeId);
   if (themeMode !== 'system') return base;
 
