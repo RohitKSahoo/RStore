@@ -1,10 +1,7 @@
 import { escapeHtml } from '../utils/format.js';
 
-export function renderNavbar({ totalCount, savedCount, savedOnly, search, theme }) {
-  const themeIcon =
-    theme === 'light'
-      ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
-      : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+export function renderNavbar({ totalCount, savedCount, savedOnly, search }) {
+  const themeIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`;
 
   return `
     <header class="navbar">
@@ -52,9 +49,9 @@ export function renderNavbar({ totalCount, savedCount, savedOnly, search, theme 
           <button
             type="button"
             class="nav-btn nav-btn-icon"
-            data-action="toggle-theme"
-            title="Switch color theme"
-            aria-label="Switch color theme"
+            data-action="open-themes"
+            title="Themes"
+            aria-label="Open themes"
           >
             ${themeIcon}
           </button>

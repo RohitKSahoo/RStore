@@ -5,6 +5,7 @@ import { renderToolbar } from './components/Toolbar.js';
 import { renderAppCard } from './components/AppCard.js';
 import { renderAppModal } from './components/AppModal.js';
 import { renderAboutModal } from './components/AboutModal.js';
+import { renderThemesModal } from './components/ThemesModal.js';
 import {
   computeCategoryCounts,
   computePopularTags,
@@ -13,9 +14,14 @@ import {
 } from './utils/catalog.js';
 import { escapeHtml, formatRelativeTime } from './utils/format.js';
 import { fetchLiveFromGitHub } from './utils/githubFallback.js';
+import {
+  DEFAULT_THEME_ID,
+  applyBase16Theme,
+  resolveActiveScheme,
+} from './utils/themes.js';
 
 const SAVED_KEY = 'rstore:saved';
-const THEME_KEY = 'rstore:theme';
+const THEME_PREFS_KEY = 'rstore:theme-prefs';
 
 function loadSavedSet() {
   try {
@@ -27,14 +33,26 @@ function loadSavedSet() {
   }
 }
 
-function loadTheme() {
+function loadThemePrefs() {
   try {
-    const t = localStorage.getItem(THEME_KEY);
-    return t === 'light' ? 'light' : 'dark';
+    const raw = localStorage.getItem(THEME_PREFS_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === 'object') {
+      return {
+        themeId: parsed.themeId || DEFAULT_THEME_ID,
+        themeMode: parsed.themeMode === 'system' ? 'system' : 'fixed',
+      };
+    }
   } catch {
-    return 'dark';
+    // Fall through to defaults.
   }
+  return { themeId: DEFAULT_THEME_ID, themeMode: 'fixed' };
 }
+
+const initialThemePrefs = loadThemePrefs();
+const darkQuery = typeof window !== 'undefined' && window.matchMedia
+  ? window.matchMedia('(prefers-color-scheme: dark)')
+  : null;
 
 const state = {
   owner: 'RohitKSahoo',
@@ -52,9 +70,11 @@ const state = {
   shuffleOrder: null,
   view: 'grid',
   savedIds: loadSavedSet(),
-  theme: loadTheme(),
+  themeId: initialThemePrefs.themeId,
+  themeMode: initialThemePrefs.themeMode,
   modalAppId: null,
   aboutOpen: false,
+  themesOpen: false,
   drawerOpen: false,
   toast: null,
 };
@@ -72,10 +92,22 @@ function showToast(message) {
 }
 
 function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute('content', state.theme === 'light' ? '#f4f5f8' : '#0f1117');
+  const scheme = resolveActiveScheme({
+    themeId: state.themeId,
+    themeMode: state.themeMode,
+    systemDark: darkQuery ? darkQuery.matches : true,
+  });
+  applyBase16Theme(scheme);
+}
+
+function persistThemePrefs() {
+  try {
+    localStorage.setItem(
+      THEME_PREFS_KEY,
+      JSON.stringify({ themeId: state.themeId, themeMode: state.themeMode })
+    );
+  } catch {
+    // Ignore storage errors.
   }
 }
 
@@ -178,7 +210,6 @@ function renderNavbarRegion() {
     savedCount: state.savedIds.size,
     savedOnly: state.savedOnly,
     search: state.search,
-    theme: state.theme,
   });
 
   if (wasFocused) {
@@ -297,13 +328,19 @@ function renderOverlays() {
         total: activeList.length || 1,
         isSaved: state.savedIds.has(modalApp.id),
       })
-    : renderAboutModal({
-        open: state.aboutOpen,
-        owner: state.owner,
-        syncedAt: state.syncedAt,
-        appCount: state.apps.length,
-        isSyncingLive: state.isSyncingLive,
-      });
+    : state.themesOpen
+      ? renderThemesModal({
+          open: state.themesOpen,
+          themeId: state.themeId,
+          themeMode: state.themeMode,
+        })
+      : renderAboutModal({
+          open: state.aboutOpen,
+          owner: state.owner,
+          syncedAt: state.syncedAt,
+          appCount: state.apps.length,
+          isSyncingLive: state.isSyncingLive,
+        });
 
   const toastMarkup = state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : '';
   el.innerHTML = `${modalMarkup}${toastMarkup}`;
@@ -445,12 +482,31 @@ function handleAction(actionEl) {
       state.drawerOpen = false;
       renderCatalogRegion();
       break;
-    case 'toggle-theme':
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(THEME_KEY, state.theme);
-      applyTheme();
-      renderNavbarRegion();
+    case 'open-themes':
+      state.aboutOpen = false;
+      state.modalAppId = null;
+      state.themesOpen = true;
+      renderOverlays();
       break;
+    case 'close-themes':
+      state.themesOpen = false;
+      renderOverlays();
+      break;
+    case 'set-theme-mode':
+      state.themeMode = actionEl.dataset.mode === 'system' ? 'system' : 'fixed';
+      persistThemePrefs();
+      applyTheme();
+      renderOverlays();
+      break;
+    case 'select-theme': {
+      const nextId = actionEl.dataset.themeId;
+      if (!nextId) return;
+      state.themeId = nextId;
+      persistThemePrefs();
+      applyTheme();
+      renderOverlays();
+      break;
+    }
     case 'set-view':
       state.view = actionEl.dataset.view || 'grid';
       renderCatalogRegion();
@@ -495,6 +551,7 @@ function handleAction(actionEl) {
     case 'close-modal-backdrop':
       state.modalAppId = null;
       state.aboutOpen = false;
+      state.themesOpen = false;
       setAppHash(null);
       renderOverlays();
       break;
@@ -584,9 +641,10 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     document.getElementById('search-input')?.focus();
   } else if (event.key === 'Escape') {
-    if (state.modalAppId || state.aboutOpen) {
+    if (state.modalAppId || state.aboutOpen || state.themesOpen) {
       state.modalAppId = null;
       state.aboutOpen = false;
+      state.themesOpen = false;
       setAppHash(null);
       renderOverlays();
     } else if (state.drawerOpen) {
@@ -599,6 +657,12 @@ document.addEventListener('keydown', (event) => {
     cycleModal(1);
   }
 });
+
+if (darkQuery && darkQuery.addEventListener) {
+  darkQuery.addEventListener('change', () => {
+    if (state.themeMode === 'system') applyTheme();
+  });
+}
 
 applyTheme();
 renderShell();

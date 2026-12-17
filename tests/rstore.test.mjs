@@ -15,6 +15,7 @@ import {
   getNewestRelease,
 } from '../src/utils/catalog.js';
 import { formatBytes } from '../src/utils/format.js';
+import { BASE16_THEMES, resolveActiveScheme } from '../src/utils/themes.js';
 
 test('pickApkAsset selects the apk file and ignores non-apk assets', () => {
   const asset = pickApkAsset([
@@ -134,5 +135,24 @@ test('catalog filtering, sorting, counts, and byte formatting work cleanly', () 
   assert.deepEqual(
     bySize.map((a) => a.id),
     ['beta', 'alpha']
+  );
+});
+
+test('BASE16_THEMES all have 16 valid hex colours and resolveActiveScheme follows system mode', () => {
+  assert.equal(BASE16_THEMES.length, 16);
+  for (const scheme of BASE16_THEMES) {
+    assert.equal(scheme.palette.length, 16, `${scheme.id} must have 16 colours`);
+    for (const hex of scheme.palette) {
+      assert.match(hex, /^#[0-9a-f]{6}$/i);
+    }
+  }
+
+  assert.equal(
+    resolveActiveScheme({ themeId: 'gruvbox-dark-hard', themeMode: 'system', systemDark: false }).id,
+    'gruvbox-light-hard'
+  );
+  assert.equal(
+    resolveActiveScheme({ themeId: 'gruvbox-dark-hard', themeMode: 'fixed', systemDark: false }).id,
+    'gruvbox-dark-hard'
   );
 });
