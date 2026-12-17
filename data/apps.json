@@ -1,6 +1,6 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-16T18:38:37.136Z",
+  "syncedAt": "2026-12-17T03:38:52.380Z",
   "apps": [
     {
       "id": "notify",
@@ -17,7 +17,7 @@
       "apkName": "Notify-v1.0.0.apk",
       "apkSize": 54034234,
       "apkUrl": "https://github.com/RohitKSahoo/Notify/releases/download/v1.0.0/Notify-v1.0.0.apk",
-      "downloadCount": 0,
+      "downloadCount": 3,
       "releasedAt": "2026-12-16T15:22:11Z",
       "updatedAt": "2026-12-16T16:01:57Z",
       "releaseNotes": "Notify v1.0.0\n\nLocal-first Android notification announcer built with Flutter and native Android services.\n\nHighlights\n- Selective per-app notification announcements (App Name Only, App + Title, Full Content)\n- Smart parsing for WhatsApp, Instagram, Telegram, Slack, Discord, Gmail & Outlook (skips self-replies, reactions, sync noise, and redacted placeholders)\n- Lock-screen & Silent/DND support with adjustable muted a…",
@@ -44,7 +44,7 @@
       "apkUrl": "https://github.com/RohitKSahoo/SoSafe/releases/download/v1.3/Sosafe_v1.3.apk",
       "downloadCount": 11,
       "releasedAt": "2026-09-19T19:06:54Z",
-      "updatedAt": "2026-12-12T11:49:16Z",
+      "updatedAt": "2026-12-17T03:26:13Z",
       "releaseNotes": "",
       "repoUrl": "https://github.com/RohitKSahoo/SoSafe",
       "releaseUrl": "https://github.com/RohitKSahoo/SoSafe/releases/tag/v1.3",
