@@ -1,28 +1,28 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-17T03:38:52.380Z",
+  "syncedAt": "2026-12-17T11:58:44.144Z",
   "apps": [
     {
       "id": "notify",
       "repo": "Notify",
       "fullName": "RohitKSahoo/Notify",
       "name": "Notify",
-      "description": "Local-first Android notification announcer built with Flutter and native Android services.",
+      "description": "What's New in Notify v1.0.2",
       "category": "utilities",
       "tags": [
         "dart",
         "android"
       ],
-      "version": "v1.0.0",
-      "apkName": "Notify-v1.0.0.apk",
-      "apkSize": 54034234,
-      "apkUrl": "https://github.com/RohitKSahoo/Notify/releases/download/v1.0.0/Notify-v1.0.0.apk",
+      "version": "v1.0.2",
+      "apkName": "Notify-v1.0.2.apk",
+      "apkSize": 55100358,
+      "apkUrl": "https://github.com/RohitKSahoo/Notify/releases/download/v1.0.2/Notify-v1.0.2.apk",
       "downloadCount": 3,
-      "releasedAt": "2026-12-16T15:22:11Z",
-      "updatedAt": "2026-12-16T16:01:57Z",
-      "releaseNotes": "Notify v1.0.0\n\nLocal-first Android notification announcer built with Flutter and native Android services.\n\nHighlights\n- Selective per-app notification announcements (App Name Only, App + Title, Full Content)\n- Smart parsing for WhatsApp, Instagram, Telegram, Slack, Discord, Gmail & Outlook (skips self-replies, reactions, sync noise, and redacted placeholders)\n- Lock-screen & Silent/DND support with adjustable muted a…",
+      "releasedAt": "2026-12-17T07:07:38Z",
+      "updatedAt": "2026-12-17T11:40:20Z",
+      "releaseNotes": "What's New in Notify v1.0.2\n\nNew Features\n- Background Update Notifications: Daily background check notifies you once when a new release is available, and tapping the notification opens the Update Dialog directly.\n- Branded Dark Launch Screen: Dark charcoal startup splash with centered Notify icon (no white flash in Light Mode).\n\nFixes & Improvements\n- Instant Dashboard Loading: Dashboard opens immediately while app…",
       "repoUrl": "https://github.com/RohitKSahoo/Notify",
-      "releaseUrl": "https://github.com/RohitKSahoo/Notify/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/RohitKSahoo/Notify/releases/tag/v1.0.2",
       "stars": 0,
       "license": null,
       "image": null
