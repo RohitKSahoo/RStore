@@ -14,7 +14,7 @@ import {
   filterAndSortApps,
   getNewestRelease,
 } from '../src/utils/catalog.js';
-import { formatBytes } from '../src/utils/format.js';
+import { formatBytes, formatReleaseNotesHtml, sanitizeReleaseNotesText } from '../src/utils/format.js';
 import { BASE16_THEMES, pickRandomTheme, resolveActiveScheme } from '../src/utils/themes.js';
 
 test('pickApkAsset selects the apk file and ignores non-apk assets', () => {
@@ -159,4 +159,20 @@ test('BASE16_THEMES all have 16 valid hex colours and resolveActiveScheme follow
   assert.equal(pickRandomTheme(null, () => 0.99).id, BASE16_THEMES[BASE16_THEMES.length - 1].id);
   assert.equal(pickRandomTheme(true, () => 0).variant, 'dark');
   assert.equal(pickRandomTheme(false, () => 0.99).variant, 'light');
+});
+
+test('formatReleaseNotesHtml removes markdown symbols and builds clean list/heading HTML', () => {
+  const raw = '### Features\n- **Quick Settings Tile**: Toggle Sifer\n- `Fast` & *clean* <script>';
+  const html = formatReleaseNotesHtml(raw);
+  assert.ok(!html.includes('###'));
+  assert.ok(!html.includes('**'));
+  assert.ok(!html.includes('`'));
+  assert.ok(!html.includes('<script>'));
+  assert.ok(html.includes('<div class="notes-heading">Features</div>'));
+  assert.ok(html.includes('<strong>Quick Settings Tile</strong>'));
+  assert.ok(html.includes('&lt;script&gt;'));
+
+  const plain = sanitizeReleaseNotesText(raw);
+  assert.ok(!plain.includes('###'));
+  assert.ok(!plain.includes('**'));
 });

@@ -103,7 +103,7 @@ export function extractPreviewImage(readmeText, owner, repoName, defaultBranch =
   return null;
 }
 
-export function sanitizeReleaseNotes(body, maxLength = 420) {
+export function sanitizeReleaseNotes(body, maxLength = 4000) {
   if (!body || typeof body !== 'string') return '';
   const plain = body
     .replace(/```[\s\S]*?```/g, '')
@@ -232,47 +232,54 @@ async function readOverrides() {
   }
 }
 
+export async function fetchReleasesCatalog({
+  owner = process.env.RSTORE_GITHUB_OWNER || DEFAULT_OWNER,
+  token = process.env.GITHUB_TOKEN || '',
+} = {}) {
+  const headers = buildHeaders(token);
+  const overrides = await readOverrides();
+
+  const repos = await fetchAllUserRepos(owner, headers);
+  const activeRepos = repos.filter((r) => !r.archived && !r.disabled);
+
+  const entries = [];
+  for (const repo of activeRepos) {
+    const override = overrides[repo.name] || {};
+    if (override.hidden === true) continue;
+
+    const release = await fetchJson(
+      `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo.name)}/releases/latest`,
+      headers
+    );
+    if (!release || release.draft) continue;
+
+    const apkAsset = pickApkAsset(release.assets);
+    if (!apkAsset) continue;
+
+    const previewImage = override.image ? override.image : await fetchReadmeImage(owner, repo, headers);
+    entries.push(buildAppEntry(repo, release, apkAsset, override, previewImage));
+  }
+
+  entries.sort((a, b) => new Date(b.releasedAt) - new Date(a.releasedAt));
+
+  return {
+    owner,
+    syncedAt: new Date().toISOString(),
+    apps: entries,
+  };
+}
+
 export async function syncReleases({
   owner = process.env.RSTORE_GITHUB_OWNER || DEFAULT_OWNER,
   token = process.env.GITHUB_TOKEN || '',
   strict = false,
 } = {}) {
-  const headers = buildHeaders(token);
-  const overrides = await readOverrides();
-
   try {
-    const repos = await fetchAllUserRepos(owner, headers);
-    const activeRepos = repos.filter((r) => !r.archived && !r.disabled);
-
-    const entries = [];
-    for (const repo of activeRepos) {
-      const override = overrides[repo.name] || {};
-      if (override.hidden === true) continue;
-
-      const release = await fetchJson(
-        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo.name)}/releases/latest`,
-        headers
-      );
-      if (!release || release.draft) continue;
-
-      const apkAsset = pickApkAsset(release.assets);
-      if (!apkAsset) continue;
-
-      const previewImage = override.image ? override.image : await fetchReadmeImage(owner, repo, headers);
-      entries.push(buildAppEntry(repo, release, apkAsset, override, previewImage));
-    }
-
-    entries.sort((a, b) => new Date(b.releasedAt) - new Date(a.releasedAt));
-
-    const payload = {
-      owner,
-      syncedAt: new Date().toISOString(),
-      apps: entries,
-    };
+    const payload = await fetchReleasesCatalog({ owner, token });
 
     await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
     await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-    console.log(`[sync] Synced ${entries.length} APK app(s) for ${owner} -> data/apps.json`);
+    console.log(`[sync] Synced ${payload.apps.length} APK app(s) for ${owner} -> data/apps.json`);
     return payload;
   } catch (err) {
     if (strict) {

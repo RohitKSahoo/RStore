@@ -61,3 +61,82 @@ export function formatNumber(n) {
 export function getCategoryMeta(categoryId) {
   return CATEGORY_META[categoryId] || CATEGORY_META.utilities;
 }
+
+export function sanitizeReleaseNotesText(body, maxLength = 4000) {
+  if (!body || typeof body !== 'string') return '';
+  const plain = body
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[*_`~>]/g, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  if (plain.length <= maxLength) return plain;
+  return `${plain.slice(0, maxLength).trimEnd()}…`;
+}
+
+function formatInlineNotes(text) {
+  const escaped = escapeHtml(text);
+  return escaped
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/[*_`~]/g, '');
+}
+
+export function formatReleaseNotesHtml(raw) {
+  if (!raw || typeof raw !== 'string') return '';
+  const cleaned = raw
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\r\n/g, '\n')
+    .trim();
+
+  if (!cleaned) return '';
+
+  const lines = cleaned.split('\n');
+  const out = [];
+  let inList = false;
+
+  const closeList = () => {
+    if (inList) {
+      out.push('</ul>');
+      inList = false;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      closeList();
+      continue;
+    }
+
+    const headingMatch = /^#{1,6}\s+(.+)$/.exec(line);
+    if (headingMatch) {
+      closeList();
+      out.push(`<div class="notes-heading">${formatInlineNotes(headingMatch[1])}</div>`);
+      continue;
+    }
+
+    const bulletMatch = /^[-*•]\s+(.+)$/.exec(line);
+    if (bulletMatch) {
+      if (!inList) {
+        out.push('<ul class="notes-list">');
+        inList = true;
+      }
+      out.push(`<li>${formatInlineNotes(bulletMatch[1])}</li>`);
+      continue;
+    }
+
+    closeList();
+    out.push(`<p class="notes-p">${formatInlineNotes(line.replace(/^>\s*/, ''))}</p>`);
+  }
+
+  closeList();
+  return out.join('');
+}

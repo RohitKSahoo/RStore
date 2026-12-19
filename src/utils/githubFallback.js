@@ -1,4 +1,5 @@
 import { CATEGORY_META } from './catalog.js';
+import { sanitizeReleaseNotesText } from './format.js';
 
 const CATEGORY_KEYWORDS = [
   { id: 'media', keywords: ['music', 'audio', 'video', 'player', 'stream', 'podcast', 'camera', 'photo', 'gallery', 'media'] },
@@ -72,7 +73,7 @@ export async function fetchLiveFromGitHub(owner = 'RohitKSahoo') {
           downloadCount: Number(apk.download_count) || 0,
           releasedAt: release.published_at || release.created_at || repo.pushed_at,
           updatedAt: repo.pushed_at || repo.updated_at,
-          releaseNotes: (release.body || '').slice(0, 420),
+          releaseNotes: sanitizeReleaseNotesText(release.body || ''),
           repoUrl: repo.html_url,
           releaseUrl: release.html_url,
           stars: Number(repo.stargazers_count) || 0,

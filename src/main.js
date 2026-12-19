@@ -422,6 +422,31 @@ async function loadInitialData() {
       state.modalAppId = afterSyncId;
       renderOverlays();
     }
+  } else {
+    refreshFromEdgeApi();
+  }
+}
+
+async function refreshFromEdgeApi() {
+  try {
+    const res = await fetch('/api/apps', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return;
+    const payload = await res.json();
+    if (!Array.isArray(payload?.apps) || payload.apps.length === 0) return;
+
+    const currentSig = state.apps.map((a) => `${a.id}:${a.version}:${a.apkName}`).join('|');
+    const nextSig = payload.apps.map((a) => `${a.id}:${a.version}:${a.apkName}`).join('|');
+    state.owner = payload.owner || state.owner;
+    state.syncedAt = payload.syncedAt || state.syncedAt;
+
+    if (currentSig !== nextSig) {
+      state.apps = payload.apps;
+      renderAll();
+    }
+  } catch {
+    // Ignore when /api/apps is unavailable (e.g. local static dev server).
   }
 }
 

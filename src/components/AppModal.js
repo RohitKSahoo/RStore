@@ -1,4 +1,11 @@
-import { escapeHtml, formatBytes, formatDate, formatNumber, getCategoryMeta } from '../utils/format.js';
+import {
+  escapeHtml,
+  formatBytes,
+  formatDate,
+  formatNumber,
+  formatReleaseNotesHtml,
+  getCategoryMeta,
+} from '../utils/format.js';
 import { renderAppPreview } from './AppCard.js';
 
 export function renderAppModal({ app, index, total, isSaved }) {
@@ -33,7 +40,7 @@ export function renderAppModal({ app, index, total, isSaved }) {
               ? `
             <div class="modal-notes">
               <div class="modal-notes-label">LATEST RELEASE NOTES (${escapeHtml(app.version)})</div>
-              <p class="modal-notes-text">${escapeHtml(app.releaseNotes)}</p>
+              <div class="modal-notes-body">${formatReleaseNotesHtml(app.releaseNotes)}</div>
             </div>
           `
               : ''
