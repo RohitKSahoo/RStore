@@ -1,7 +1,32 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-19T02:49:42.216Z",
+  "syncedAt": "2026-12-19T11:07:23.838Z",
   "apps": [
+    {
+      "id": "redirect",
+      "repo": "Redirect",
+      "fullName": "RohitKSahoo/Redirect",
+      "name": "Redirect",
+      "description": "New Features",
+      "category": "utilities",
+      "tags": [
+        "typescript",
+        "android"
+      ],
+      "version": "v1.1.0",
+      "apkName": "Redirect-v1.1.0.apk",
+      "apkSize": 40375563,
+      "apkUrl": "https://github.com/RohitKSahoo/Redirect/releases/download/v1.1.0/Redirect-v1.1.0.apk",
+      "downloadCount": 1,
+      "releasedAt": "2026-12-19T05:08:18Z",
+      "updatedAt": "2026-12-19T05:07:34Z",
+      "releaseNotes": "New Features\n- GitHub Releases In-App Updater: Silent throttled checks (6h cooldown + ETag caching), manual check in Settings, daily background check with notification deep-link, strict SemVer comparison, ABI-aware APK selection, streaming download with progress bar and SHA-256 verification, and auto-resuming install after granting Install unknown apps.\n- Animated GIF Splash Screen: #E6E6DE splash background with native Android AnimatedImageDrawable GIF playback and tap-to-skip.\n- Updated App Icon: New dark #292424 adaptive vector icon with bold #FF4500 REDI/RECT lettering (plus matching monochrome layer and raster mipmaps).\n\nFixes\n- Fixed animated splash GIF freezing on frame 0 (replaced Fresco GIF decoding with native Android AnimatedImageDrawable).\n- Replaced the stock Android alert on Update Check with a themed in-app status modal.\n- Updated appname adaptive icons and legacy mipmaps to use the new Redirect.svg design.",
+      "repoUrl": "https://github.com/RohitKSahoo/Redirect",
+      "releaseUrl": "https://github.com/RohitKSahoo/Redirect/releases/tag/v1.1.0",
+      "stars": 0,
+      "license": "MIT",
+      "image": null
+    },
     {
       "id": "sifer",
       "repo": "Sifer",
@@ -20,7 +45,7 @@
       "downloadCount": 1,
       "releasedAt": "2026-12-18T12:49:00Z",
       "updatedAt": "2026-12-18T14:13:39Z",
-      "releaseNotes": "Features\n- Quick Settings Tile: Toggle Sifer protection directly from the notification shade.\n- Foreground Location Monitor: Reliable background Haven entry/exit detection.\n- Deferred Permissions: Explore the app right away; grant permissions when adding a Haven.\n- Floating Dock & Map Preview: Transparent neobrutalist dock and live radius circle on the map.\n- Upgraded In-App Updater: Faster checks, ABI selection, SHA…",
+      "releaseNotes": "Features\n- Quick Settings Tile: Toggle Sifer protection directly from the notification shade.\n- Foreground Location Monitor: Reliable background Haven entry/exit detection.\n- Deferred Permissions: Explore the app right away; grant permissions when adding a Haven.\n- Floating Dock & Map Preview: Transparent neobrutalist dock and live radius circle on the map.\n- Upgraded In-App Updater: Faster checks, ABI selection, SHA-256 verification, and Skip/Manual options.\n\nFixes\n- Fixed MapView bleeding onto the Home screen.\n- Fixed Vibrate, Silent, DND, and Media Mute state restoration on exit.\n- Fixed geofences persisting across app updates and reboots.\n- Fixed update dialog scrolling and formatting.",
       "repoUrl": "https://github.com/RohitKSahoo/Sifer",
       "releaseUrl": "https://github.com/RohitKSahoo/Sifer/releases/tag/v4.3.0",
       "stars": 0,
@@ -45,7 +70,7 @@
       "downloadCount": 8,
       "releasedAt": "2026-12-18T12:00:08Z",
       "updatedAt": "2026-12-18T12:36:49Z",
-      "releaseNotes": "What's New in Notify v1.0.4\n\nNew Features\n- Quick Settings Tile: Added a native Android Quick Settings tile (Notify) to start or pause notification announcements directly from the shade without opening the app.\n- Bidirectional Sync & Long-Press: Toggling inside Dashboard or via the shade stays synced (including across reboots/updates), and long-pressing the tile opens Notify directly.\n- One-Tap Tile Pinning (Android…",
+      "releaseNotes": "What's New in Notify v1.0.4\n\nNew Features\n- Quick Settings Tile: Added a native Android Quick Settings tile (Notify) to start or pause notification announcements directly from the shade without opening the app.\n- Bidirectional Sync & Long-Press: Toggling inside Dashboard or via the shade stays synced (including across reboots/updates), and long-pressing the tile opens Notify directly.\n- One-Tap Tile Pinning (Android 13+): Added a Pin button under Settings → System & Troubleshooting → Quick Settings Tile to add the tile from inside the app.\n\nInstall\nDownload Notify-v1.0.4.apk below and install on Android 10+ (API 29+).",
       "repoUrl": "https://github.com/RohitKSahoo/Notify",
       "releaseUrl": "https://github.com/RohitKSahoo/Notify/releases/tag/v1.0.4",
       "stars": 0,
