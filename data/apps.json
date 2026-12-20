@@ -1,6 +1,6 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-20T11:17:04.670Z",
+  "syncedAt": "2026-12-20T16:24:04.120Z",
   "apps": [
     {
       "id": "redirect",
@@ -17,7 +17,7 @@
       "apkName": "Redirect-v1.1.0.apk",
       "apkSize": 40375563,
       "apkUrl": "https://github.com/RohitKSahoo/Redirect/releases/download/v1.1.0/Redirect-v1.1.0.apk",
-      "downloadCount": 1,
+      "downloadCount": 2,
       "releasedAt": "2026-12-19T05:08:18Z",
       "updatedAt": "2026-12-19T05:07:34Z",
       "releaseNotes": "New Features\n- GitHub Releases In-App Updater: Silent throttled checks (6h cooldown + ETag caching), manual check in Settings, daily background check with notification deep-link, strict SemVer comparison, ABI-aware APK selection, streaming download with progress bar and SHA-256 verification, and auto-resuming install after granting Install unknown apps.\n- Animated GIF Splash Screen: #E6E6DE splash background with native Android AnimatedImageDrawable GIF playback and tap-to-skip.\n- Updated App Icon: New dark #292424 adaptive vector icon with bold #FF4500 REDI/RECT lettering (plus matching monochrome layer and raster mipmaps).\n\nFixes\n- Fixed animated splash GIF freezing on frame 0 (replaced Fresco GIF decoding with native Android AnimatedImageDrawable).\n- Replaced the stock Android alert on Update Check with a themed in-app status modal.\n- Updated appname adaptive icons and legacy mipmaps to use the new Redirect.svg design.",
@@ -92,7 +92,7 @@
       "apkName": "Sosafe_v1.3.apk",
       "apkSize": 84086335,
       "apkUrl": "https://github.com/RohitKSahoo/SoSafe/releases/download/v1.3/Sosafe_v1.3.apk",
-      "downloadCount": 11,
+      "downloadCount": 12,
       "releasedAt": "2026-09-19T19:06:54Z",
       "updatedAt": "2026-12-18T02:39:08Z",
       "releaseNotes": "",
