@@ -1,7 +1,32 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-23T12:46:27.172Z",
+  "syncedAt": "2026-12-23T22:20:39.463Z",
   "apps": [
+    {
+      "id": "pausify",
+      "repo": "Pausify",
+      "fullName": "RohitKSahoo/Pausify",
+      "name": "Pausify",
+      "description": "Pausify is a real-time, on-device speech intelligence engine designed to enhance media consumption by automatically pausing playback when the user speaks and resuming it when they stop.",
+      "category": "media",
+      "tags": [
+        "kotlin",
+        "android"
+      ],
+      "version": "v1.0.0",
+      "apkName": "pausify-v1.0.0-release.apk",
+      "apkSize": 133921727,
+      "apkUrl": "https://github.com/RohitKSahoo/Pausify/releases/download/v1.0.0/pausify-v1.0.0-release.apk",
+      "downloadCount": 2,
+      "releasedAt": "2026-12-23T17:08:54Z",
+      "updatedAt": "2026-12-23T17:10:22Z",
+      "releaseNotes": "- Real-time on-device voice detection (WebRTC GMM VAD + YAMNet ML filter)\n- Automatic media pause/resume and relative volume ducking (10%–90%)\n- Instant volume ducking with smooth gradual volume restore\n- Sound environment profiles (Quiet, Busy, Outdoors)\n- Sensitivity slider (speech trigger response speed)\n- Auto Resume / Auto Restore Volume toggle\n- Engine modes (Adaptive Focus & Strict Silence)\n- Live Monitor with active media card, app icon, and audio filter stream visualizer\n- Interactive 3D Home visualizers (Sphere, Headphones with waveform, Prism with light beam) with haptics\n- Pinned header and streamlined Settings screen\n- Android Quick Settings Tile (headphones icon, shade toggle, Android 13+ pin prompt)\n- GitHub Releases in-app updater (ETag caching, SHA-256 verification, daily background checks)\n- Speaker Verification (Coming Soon)",
+      "repoUrl": "https://github.com/RohitKSahoo/Pausify",
+      "releaseUrl": "https://github.com/RohitKSahoo/Pausify/releases/tag/v1.0.0",
+      "stars": 1,
+      "license": null,
+      "image": null
+    },
     {
       "id": "redirect",
       "repo": "Redirect",
