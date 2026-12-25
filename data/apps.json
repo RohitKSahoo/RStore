@@ -1,6 +1,6 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-25T03:34:00.513Z",
+  "syncedAt": "2026-12-25T12:43:15.082Z",
   "apps": [
     {
       "id": "pausify",
@@ -13,16 +13,16 @@
         "kotlin",
         "android"
       ],
-      "version": "v1.0.0",
-      "apkName": "pausify-v1.0.0-release.apk",
-      "apkSize": 133921727,
-      "apkUrl": "https://github.com/RohitKSahoo/Pausify/releases/download/v1.0.0/pausify-v1.0.0-release.apk",
-      "downloadCount": 3,
-      "releasedAt": "2026-12-23T17:08:54Z",
-      "updatedAt": "2026-12-23T17:10:22Z",
-      "releaseNotes": "- Real-time on-device voice detection (WebRTC GMM VAD + YAMNet ML filter)\n- Automatic media pause/resume and relative volume ducking (10%–90%)\n- Instant volume ducking with smooth gradual volume restore\n- Sound environment profiles (Quiet, Busy, Outdoors)\n- Sensitivity slider (speech trigger response speed)\n- Auto Resume / Auto Restore Volume toggle\n- Engine modes (Adaptive Focus & Strict Silence)\n- Live Monitor with active media card, app icon, and audio filter stream visualizer\n- Interactive 3D Home visualizers (Sphere, Headphones with waveform, Prism with light beam) with haptics\n- Pinned header and streamlined Settings screen\n- Android Quick Settings Tile (headphones icon, shade toggle, Android 13+ pin prompt)\n- GitHub Releases in-app updater (ETag caching, SHA-256 verification, daily background checks)\n- Speaker Verification (Coming Soon)",
+      "version": "v1.2.0",
+      "apkName": "pausify-v1.2.0-release.apk",
+      "apkSize": 174553182,
+      "apkUrl": "https://github.com/RohitKSahoo/Pausify/releases/download/v1.2.0/pausify-v1.2.0-release.apk",
+      "downloadCount": 2,
+      "releasedAt": "2026-12-25T06:13:47Z",
+      "updatedAt": "2026-12-25T06:13:46Z",
+      "releaseNotes": "New Features\n- Redesigned Settings:\n  - Reordered sections so Home Visualizer and Quick Settings Tile sit at the top, and Speaker Verification (Coming Soon) sits right above Check for Updates.\n  - Timeout Dialer: Tap Timeout to expand a haptic horizontal dial with – / + buttons to set any resume delay from 1s to 60s.\n  - Collapsible Permissions List: Check live Granted / Not Granted status for Microphone, Notifications, Media Access, Install Updates, and Bluetooth Devices, and tap any item to open its Android settings page.\n  - R Store Card: Quick link to download and explore more apps at rstore-three.vercel.app.\n  - Removed the Factory Reset option and the bottom version/build footer for a cleaner look.\n- Redesigned Update Popup: Sharp corners matching the app theme, cleaner single-row button layout, and properly formatted release notes.\n- Branded Notification Icon: Persistent foreground notification now uses the Pausify logo mark and app icon.\n\nFixes\n- Update Notes Formatting: Fixed raw Markdown symbols (#, , backticks) showing directly inside the update popup.\n- Permission Refresh: Permission statuses update automatically as soon as you return from Android Settings.",
       "repoUrl": "https://github.com/RohitKSahoo/Pausify",
-      "releaseUrl": "https://github.com/RohitKSahoo/Pausify/releases/tag/v1.0.0",
+      "releaseUrl": "https://github.com/RohitKSahoo/Pausify/releases/tag/v1.2.0",
       "stars": 1,
       "license": null,
       "image": null
@@ -119,7 +119,7 @@
       "apkUrl": "https://github.com/RohitKSahoo/SoSafe/releases/download/v1.3/Sosafe_v1.3.apk",
       "downloadCount": 12,
       "releasedAt": "2026-09-19T19:06:54Z",
-      "updatedAt": "2026-12-25T02:55:57Z",
+      "updatedAt": "2026-12-25T09:36:41Z",
       "releaseNotes": "",
       "repoUrl": "https://github.com/RohitKSahoo/SoSafe",
       "releaseUrl": "https://github.com/RohitKSahoo/SoSafe/releases/tag/v1.3",
