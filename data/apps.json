@@ -1,7 +1,32 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2026-12-29T01:19:11.950Z",
+  "syncedAt": "2026-12-29T14:04:04.992Z",
   "apps": [
+    {
+      "id": "notify",
+      "repo": "Notify",
+      "fullName": "RohitKSahoo/Notify",
+      "name": "Notify",
+      "description": "What's New in Notify v1.0.5",
+      "category": "utilities",
+      "tags": [
+        "dart",
+        "android"
+      ],
+      "version": "v1.0.5",
+      "apkName": "Notify-v1.0.5.apk",
+      "apkSize": 55158995,
+      "apkUrl": "https://github.com/RohitKSahoo/Notify/releases/download/v1.0.5/Notify-v1.0.5.apk",
+      "downloadCount": 2,
+      "releasedAt": "2026-12-29T08:33:17Z",
+      "updatedAt": "2026-12-29T08:33:16Z",
+      "releaseNotes": "What's New in Notify v1.0.5\nNew Features\n- Trigger Mode Toggle: 3-option segmented toggle in Settings → Automation (Locked Only | Audio / BT | Always) with descriptions and sub-toggles.\n- Per-App Trigger Overrides: Control each app individually (Global | Audio / BT | Locked | Always) with a themed Announcement Mode dropdown.\n- App Categories: Local categorization (Social & Chat, Email, Finance, Shopping, Media, Work & Tools, Games, Other) with category-scoped Select All.\n- Multi-Account Support Option: Added Include Receiving Account Name toggle in Settings → Announcement.\n- Animated Coral Splash Screen: #D97757 launch screen with optimized Notify.gif and zoom-in exit transition.\nFixes & Improvements\n- WhatsApp Call Announcements: Moved call detection ahead of FLAGGROUPSUMMARY / FLAGONGOINGEVENT checks.\n- Instagram Multi-Account DMs: Fixed sender extraction so Notify speaks the sender instead of your receiving account handle.\n- Expanded External Audio Detection: Added USB-C, hearing aid, and analog/AUX line outputs.\nInstall\nDownload \\Notify-v1.0.5.apk\\ below and install on Android 10+ (API 29+).",
+      "repoUrl": "https://github.com/RohitKSahoo/Notify",
+      "releaseUrl": "https://github.com/RohitKSahoo/Notify/releases/tag/v1.0.5",
+      "stars": 0,
+      "license": null,
+      "image": null
+    },
     {
       "id": "pausify",
       "repo": "Pausify",
@@ -78,31 +103,6 @@
       "image": "https://raw.githubusercontent.com/RohitKSahoo/Sifer/master/assets/Homepage.png"
     },
     {
-      "id": "notify",
-      "repo": "Notify",
-      "fullName": "RohitKSahoo/Notify",
-      "name": "Notify",
-      "description": "What's New in Notify v1.0.4",
-      "category": "utilities",
-      "tags": [
-        "dart",
-        "android"
-      ],
-      "version": "v1.0.4",
-      "apkName": "Notify-v1.0.4.apk",
-      "apkSize": 55103770,
-      "apkUrl": "https://github.com/RohitKSahoo/Notify/releases/download/v1.0.4/Notify-v1.0.4.apk",
-      "downloadCount": 8,
-      "releasedAt": "2026-12-18T12:00:08Z",
-      "updatedAt": "2026-12-18T12:36:49Z",
-      "releaseNotes": "What's New in Notify v1.0.4\n\nNew Features\n- Quick Settings Tile: Added a native Android Quick Settings tile (Notify) to start or pause notification announcements directly from the shade without opening the app.\n- Bidirectional Sync & Long-Press: Toggling inside Dashboard or via the shade stays synced (including across reboots/updates), and long-pressing the tile opens Notify directly.\n- One-Tap Tile Pinning (Android 13+): Added a Pin button under Settings → System & Troubleshooting → Quick Settings Tile to add the tile from inside the app.\n\nInstall\nDownload Notify-v1.0.4.apk below and install on Android 10+ (API 29+).",
-      "repoUrl": "https://github.com/RohitKSahoo/Notify",
-      "releaseUrl": "https://github.com/RohitKSahoo/Notify/releases/tag/v1.0.4",
-      "stars": 0,
-      "license": null,
-      "image": null
-    },
-    {
       "id": "sosafe",
       "repo": "SoSafe",
       "fullName": "RohitKSahoo/SoSafe",
@@ -119,7 +119,7 @@
       "apkUrl": "https://github.com/RohitKSahoo/SoSafe/releases/download/v1.3/Sosafe_v1.3.apk",
       "downloadCount": 12,
       "releasedAt": "2026-09-19T19:06:54Z",
-      "updatedAt": "2026-12-28T12:20:38Z",
+      "updatedAt": "2026-12-29T14:01:26Z",
       "releaseNotes": "",
       "repoUrl": "https://github.com/RohitKSahoo/SoSafe",
       "releaseUrl": "https://github.com/RohitKSahoo/SoSafe/releases/tag/v1.3",
