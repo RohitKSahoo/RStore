@@ -1,6 +1,6 @@
 {
   "owner": "RohitKSahoo",
-  "syncedAt": "2027-01-01T04:14:17.348Z",
+  "syncedAt": "2027-01-01T14:00:38.044Z",
   "apps": [
     {
       "id": "notify",
@@ -119,7 +119,7 @@
       "apkUrl": "https://github.com/RohitKSahoo/SoSafe/releases/download/v1.3/Sosafe_v1.3.apk",
       "downloadCount": 12,
       "releasedAt": "2026-09-19T19:06:54Z",
-      "updatedAt": "2026-12-29T14:01:26Z",
+      "updatedAt": "2027-01-01T05:07:04Z",
       "releaseNotes": "",
       "repoUrl": "https://github.com/RohitKSahoo/SoSafe",
       "releaseUrl": "https://github.com/RohitKSahoo/SoSafe/releases/tag/v1.3",
